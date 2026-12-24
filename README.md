@@ -1,9 +1,9 @@
 # Steam Bookmarks
 
-Home page for the Steam overlay browser
+Customizable home page for the Steam overlay browser
 
 ## What does it do?
 
-After you set Steam Bookmarks as the home page of your Steam overlay browser, opening your browser while playing a game will allow you to set persistent bookmarks for this specific game.
+After you set Steam Bookmarks as the home page of your Steam overlay browser, opening your browser while playing a game will allow you to set persistent bookmarks for this specific game, as well as quickly search the Internet with the search engine of your choice.
 
-![screen capture](./capture-1.png)
+![screen capture](./screenshot.png)

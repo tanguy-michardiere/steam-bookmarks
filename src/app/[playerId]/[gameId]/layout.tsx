@@ -1,9 +1,21 @@
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
 import { getPlayerSummary } from "../../../api/player-summary";
 import { logger } from "../../../logger";
 import { GameSettingsStoreProvider } from "../../../stores/game-settings/context/provider";
+import Loading from "./loading";
 
-export default async function GameLayout(props: LayoutProps<"/[playerId]/[gameId]">) {
+export default function GameLayout(props: LayoutProps<"/[playerId]/[gameId]">) {
+	return (
+		<Suspense fallback={<Loading />}>
+			<GameLayoutContent params={props.params}>{props.children}</GameLayoutContent>
+		</Suspense>
+	);
+}
+
+async function GameLayoutContent(
+	props: Pick<LayoutProps<"/[playerId]/[gameId]">, "params" | "children">,
+) {
 	const params = await props.params;
 
 	const playerSummary = await getPlayerSummary(params.playerId);

@@ -3,10 +3,11 @@ import { ClientAnalytics } from "../components/client-analytics";
 import { Footer } from "../components/footer";
 import { env } from "../env";
 import "./globals.css";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
 	title: "Steam Bookmarks",
-	description: "Home page for the Steam overlay browser",
+	description: "Customizable home page for the Steam overlay browser",
 };
 
 export default function RootLayout(props: LayoutProps<"/">) {
@@ -16,6 +17,7 @@ export default function RootLayout(props: LayoutProps<"/">) {
 				{props.children}
 				<Footer />
 				{env.ANALYTICS && <ClientAnalytics />}
+				{env.SPEED_INSIGHTS && <SpeedInsights />}
 			</body>
 		</html>
 	);

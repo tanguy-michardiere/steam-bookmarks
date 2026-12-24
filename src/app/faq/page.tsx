@@ -10,12 +10,14 @@ export default function FaqPage() {
 						<p>
 							Steam Bookmarks uses the official Steam Web API to determine the game you are
 							currently playing. If your profile is private, the{" "}
-							<a
+							<Link
 								className="link"
 								href="https://developer.valvesoftware.com/wiki/Steam_Web_API#GetPlayerSummaries_(v0002)"
+								rel="noopener"
+								target="_blank"
 							>
 								GetPlayerSummaries
-							</a>{" "}
+							</Link>{" "}
 							endpoint doesn't return your current game.
 						</p>
 					</div>
