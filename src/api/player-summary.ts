@@ -2,12 +2,14 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { createClient } from "redis";
 import "server-only";
+import { io } from "next/cache";
 import z from "zod";
 import { env } from "../env";
 import { logger } from "../logger";
 
 export const getPlayerSummary = cache(async (playerId: string) => {
 	if (env.REDIS_URL !== undefined) {
+		await io();
 		const redisClient = await getRedisClient(env.REDIS_URL);
 		try {
 			// register this player ID as having been requested now
