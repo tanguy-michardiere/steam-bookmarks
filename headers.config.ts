@@ -38,6 +38,7 @@ if (process.env.NODE_ENV === "development") {
 }
 
 addSrc("script-src", "vercel.live");
+addSrc("frame-src", "vercel.live");
 
 export const headers = [
 	{ key: "X-DNS-Prefetch-Control", value: "on" },
